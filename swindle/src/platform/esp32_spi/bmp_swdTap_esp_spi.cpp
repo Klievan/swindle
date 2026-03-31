@@ -103,7 +103,7 @@ extern "C" bool SWINDLE_FAST_IO ln_adiv5_swd_write_no_check(const uint16_t addr,
 uint8_t rx_buf[6] = {0}; // To hold ACK (3) + Data (32) + Parity (1)
 extern "C" SWINDLE_FAST_IO uint32_t ln_adiv5_swd_read_no_check(const uint16_t addr)
 {
-    const uint8_t req = make_packet_request(ADIV5_LOW_WRITE, addr);
+    const uint8_t req = make_packet_request(ADIV5_LOW_READ, addr);
     spi_transaction_ext_t t = {
         .base =
             {
