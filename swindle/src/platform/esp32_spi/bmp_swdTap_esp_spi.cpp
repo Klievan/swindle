@@ -132,10 +132,10 @@ static bool SWINDLE_FAST_IO sendHeader(const uint8_t request, adiv5_debug_port_s
 {
     platform_timeout_s timeout;
     platform_timeout_set(&timeout, 250U);
-    uint8_t ack;
+    uint8_t ack = 0;
     do
     {
-        uint8_t ack = 0;
+        ack = 0;
         spi_transaction_ext_t t_ack = {
             .base =
                 {
